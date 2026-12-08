@@ -53,20 +53,19 @@ def generate_flyer_html():
     # Sort categories by count
     top_categories = sorted(categories.items(), key=lambda x: x[1], reverse=True)
     
-    # Get sample images from top categories
+    # Get sample images - manually selected for best visual appeal
+    # Pick eye-catching, clearly recognizable items with clean, well-lit photos
+    featured_ids = ['GS-067', 'GS-002', 'GS-064', 'GS-066']  # Pool table, clean outdrive, washer, cabinet
+    
     sample_images = []
-    seen_categories = set()
-    for item in available_items:
-        if len(sample_images) >= 4:
-            break
-        cat = item['category']
-        if cat not in seen_categories and item['images']:
+    for item_id in featured_ids:
+        item = next((i for i in available_items if i['id'] == item_id), None)
+        if item and item['images']:
             sample_images.append({
                 'src': item['images'][0],
-                'title': item['title'][:50] + '...' if len(item['title']) > 50 else item['title'],
+                'title': item['title'][:45] + '...' if len(item['title']) > 45 else item['title'],
                 'price': item['price']
             })
-            seen_categories.add(cat)
     
     # Build category list HTML
     category_list = '\n'.join(
@@ -111,7 +110,7 @@ def generate_flyer_html():
         .flyer {{
             width: 8.5in;
             height: 11in;
-            padding: 0.5in;
+            padding: 0.4in;
             margin: 0 auto;
             background: white;
             display: flex;
@@ -120,21 +119,21 @@ def generate_flyer_html():
         
         .header {{
             text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
             border-bottom: 3px solid #2563eb;
         }}
         
         .header h1 {{
-            font-size: 36pt;
+            font-size: 32pt;
             font-weight: 800;
             color: #1f2937;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             line-height: 1.1;
         }}
         
         .header .tagline {{
-            font-size: 16pt;
+            font-size: 14pt;
             color: #6b7280;
             font-weight: 500;
         }}
@@ -142,51 +141,51 @@ def generate_flyer_html():
         .bundle-banner {{
             background: linear-gradient(135deg, #2563eb, #1e40af);
             color: white;
-            padding: 15px;
+            padding: 12px;
             border-radius: 8px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }}
         
         .bundle-banner h2 {{
-            font-size: 20pt;
-            margin-bottom: 8px;
+            font-size: 18pt;
+            margin-bottom: 6px;
             font-weight: 700;
         }}
         
         .bundle-tiers {{
             display: flex;
             justify-content: space-around;
-            font-size: 14pt;
+            font-size: 13pt;
             font-weight: 600;
         }}
         
         .categories {{
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }}
         
         .categories h3 {{
-            font-size: 18pt;
-            margin-bottom: 10px;
+            font-size: 16pt;
+            margin-bottom: 8px;
             color: #1f2937;
             font-weight: 700;
         }}
         
         .categories ul {{
             list-style: none;
-            font-size: 13pt;
-            line-height: 1.6;
+            font-size: 12pt;
+            line-height: 1.5;
         }}
         
         .categories li {{
-            padding: 4px 0;
+            padding: 3px 0;
         }}
         
         .sample-images {{
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 12px;
         }}
         
         .sample-item {{
@@ -198,20 +197,20 @@ def generate_flyer_html():
         
         .sample-item img {{
             width: 100%;
-            height: 180px;
+            height: 140px;
             object-fit: cover;
         }}
         
         .sample-item .price {{
             position: absolute;
-            bottom: 8px;
-            right: 8px;
+            bottom: 6px;
+            right: 6px;
             background: #2563eb;
             color: white;
-            padding: 4px 12px;
+            padding: 3px 10px;
             border-radius: 4px;
             font-weight: 700;
-            font-size: 14pt;
+            font-size: 13pt;
         }}
         
         .footer {{
@@ -219,7 +218,7 @@ def generate_flyer_html():
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            padding-top: 15px;
+            padding-top: 10px;
             border-top: 2px solid #e5e7eb;
         }}
         
@@ -228,42 +227,42 @@ def generate_flyer_html():
         }}
         
         .qr-section img {{
-            width: 140px;
-            height: 140px;
-            border: 3px solid #2563eb;
-            border-radius: 8px;
-            padding: 8px;
+            width: 120px;
+            height: 120px;
+            border: 2px solid #2563eb;
+            border-radius: 6px;
+            padding: 6px;
             background: white;
         }}
         
         .qr-section .url {{
-            font-size: 11pt;
+            font-size: 10pt;
             font-weight: 600;
             color: #2563eb;
-            margin-top: 8px;
+            margin-top: 6px;
         }}
         
         .info-section {{
             flex: 1;
-            padding-right: 20px;
+            padding-right: 15px;
         }}
         
         .info-section h3 {{
-            font-size: 16pt;
-            margin-bottom: 8px;
+            font-size: 15pt;
+            margin-bottom: 6px;
             color: #1f2937;
             font-weight: 700;
         }}
         
         .info-section p {{
-            font-size: 12pt;
+            font-size: 11pt;
             color: #4b5563;
-            margin-bottom: 6px;
-            line-height: 1.5;
+            margin-bottom: 4px;
+            line-height: 1.4;
         }}
         
         .info-section .highlight {{
-            font-size: 14pt;
+            font-size: 13pt;
             font-weight: 700;
             color: #2563eb;
         }}

@@ -703,6 +703,91 @@ footer p {
     }
 }
 
+/* Status Badges */
+.status-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.status-sold {
+    background: #ef4444;
+    color: white;
+}
+
+.status-pending {
+    background: #f59e0b;
+    color: white;
+}
+
+/* Sold/Pending Product Cards */
+.product-card.sold {
+    opacity: 0.6;
+    position: relative;
+}
+
+.product-card.sold:hover {
+    opacity: 0.7;
+}
+
+.product-card.sold .product-image {
+    filter: grayscale(50%);
+}
+
+.product-card.pending {
+    opacity: 0.85;
+}
+
+/* Item Detail Status */
+.item-sold-notice,
+.item-pending-notice {
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.item-sold-notice {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #ef4444;
+}
+
+.item-pending-notice {
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+}
+
+.meta-value.status-sold {
+    color: #ef4444;
+}
+
+.meta-value.status-pending {
+    color: #f59e0b;
+}
+
+/* Checkbox Label */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
 @media (max-width: 480px) {
     header .container {
         flex-direction: column;
@@ -715,5 +800,10 @@ footer p {
     
     .product-grid {
         grid-template-columns: 1fr;
+    }
+    
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 5px 10px;
     }
 }

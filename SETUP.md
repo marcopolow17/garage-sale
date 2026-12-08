@@ -8,24 +8,37 @@ This repository contains a complete static website for the garage sale:
 
 - `index.html` - Main HTML file with responsive layout
 - `styles.css` - Modern, mobile-friendly CSS
-- `app.js` - Vanilla JavaScript for routing, filtering, search, sorting
-- `items-public.json` - 66 items with photos and descriptions
+- `app.js` - Vanilla JavaScript for routing, filtering, search, sorting, status handling
+- `items-public.json` - 66 items with photos, descriptions, and optional status
 - `images/` - 117 product images (web-optimized JPGs)
+- `items/*/index.html` - Static pages for each item (66 pages for social sharing)
+- `flyer.html` - Printable flyer (letter size) with QR code
+- `qr-code.png` - QR code pointing to homepage
+- `sitemap.xml` - Search engine sitemap
+- `robots.txt` - Search engine crawler instructions
+- `404.html` - Custom 404 error page
+- `favicon.svg` - Site icon
 - `CNAME` - Custom domain configuration
 - `.nojekyll` - Disables Jekyll processing on GitHub Pages
+- `generate-static-pages.py` - Script to generate item pages and sitemap
+- `generate-flyer.py` - Script to generate printable flyer and QR code
 
 ## Features
 
 ✅ Responsive design (mobile, tablet, desktop)  
-✅ Hash routing for bookmarkable item URLs (`#/item/GS-004`)  
+✅ Static item pages for social sharing (`/items/GS-004/` with Open Graph tags)  
 ✅ Category filtering (5 categories)  
 ✅ Text search across titles, IDs, descriptions  
 ✅ Price sorting (low to high, high to low)  
+✅ Availability status (Available/Pending/Sold) with badges and filtering  
+✅ Hide sold items toggle  
 ✅ Photo gallery with lightbox on item detail pages  
 ✅ Bundle discount calculator (10%/15%/20% tiers)  
 ✅ Contact form with FormSubmit integration  
-✅ SEO-friendly meta tags and Open Graph tags  
+✅ Printable flyer with QR code (letter size, roadside/bulletin board ready)  
+✅ SEO-friendly: sitemap.xml, robots.txt, meta tags, Open Graph tags  
 ✅ Lazy-loaded images for fast performance  
+✅ Custom 404 page  
 
 ## GitHub Pages Setup
 
@@ -211,9 +224,48 @@ The exact pickup address is provided to buyers only after purchase confirmation.
 3. Commit and push to GitHub
 4. Site updates automatically
 
-### Marking Items as Sold
+### Marking Items as Sold or Pending
 
-To remove sold items, simply delete them from `items-public.json` or set a flag and filter them out in `app.js`.
+The site supports three status values: `Available` (default), `Pending`, and `Sold`.
+
+**To mark an item as sold or pending:**
+
+1. Edit `items-public.json` and add a `status` field:
+
+```json
+{
+  "id": "GS-004",
+  "title": "MerCruiser Sterndrive Outdrive #1",
+  "category": "Boating & Marine",
+  "status": "Sold",
+  ...
+}
+```
+
+2. Regenerate the static item pages and sitemap:
+
+```bash
+python3 generate-static-pages.py
+```
+
+3. Commit and push all changes:
+
+```bash
+git add .
+git commit -m "Mark items as sold/pending"
+git push
+```
+
+**What happens when items are marked sold:**
+- ✅ SOLD badge appears on the item card
+- ✅ Card is greyed out and sorted to the end
+- ✅ Item can be hidden with "Hide sold" toggle
+- ✅ Excluded from bundle discount calculations
+- ✅ Static item page shows sold status
+- ✅ Sitemap updated with lower priority
+
+**To delete sold items permanently:**
+Simply remove them from `items-public.json` and regenerate.
 
 ## Support
 

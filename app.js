@@ -9,6 +9,7 @@ let filteredItems = [];
 let currentCategory = 'all';
 let currentSearch = '';
 let currentSort = 'default';
+let hideSold = false;
 
 // Initialize app
 async function init() {
@@ -215,6 +216,14 @@ function renderShop() {
                             </select>
                         </div>
                     </div>
+                    <div class="filter-row" style="margin-top: 15px;">
+                        <div class="filter-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="hide-sold-toggle" ${hideSold ? 'checked' : ''}>
+                                Hide sold items
+                            </label>
+                        </div>
+                    </div>
                     <div class="results-info" id="results-info">
                         Showing ${filteredItems.length} of ${items.length} items
                     </div>
@@ -243,6 +252,12 @@ function renderShop() {
     
     document.getElementById('sort-select').addEventListener('change', (e) => {
         currentSort = e.target.value;
+        applyFilters();
+        updateProductGrid();
+    });
+    
+    document.getElementById('hide-sold-toggle').addEventListener('change', (e) => {
+        hideSold = e.target.checked;
         applyFilters();
         updateProductGrid();
     });
@@ -300,11 +315,19 @@ function renderItemDetail(itemId) {
                                 <span class="meta-label">Condition</span>
                                 <span class="meta-value">${item.condition}</span>
                             </div>
+                            ${(item.status && item.status !== 'Available') ? `
+                            <div class="meta-item">
+                                <span class="meta-label">Status</span>
+                                <span class="meta-value status-${item.status.toLowerCase()}">${item.status.toUpperCase()}</span>
+                            </div>
+                            ` : ''}
                         </div>
                         
                         <div class="item-price">
                             $${item.price.toFixed(2)} <span class="currency">CAD</span>
                         </div>
+                        ${(item.status === 'Sold') ? '<div class="item-sold-notice">This item has been sold.</div>' : ''}
+                        ${(item.status === 'Pending') ? '<div class="item-pending-notice">This item is pending sale.</div>' : ''}
                         
                         <div class="item-description">
                             <h3>Description</h3>
@@ -533,9 +556,22 @@ function renderContactSection() {
 
 // Helper functions
 function renderProductCard(item) {
+    const status = item.status || 'Available';
+    const isSold = status === 'Sold';
+    const isPending = status === 'Pending';
+    const statusClass = isSold ? 'sold' : (isPending ? 'pending' : '');
+    
+    let statusBadge = '';
+    if (isSold) {
+        statusBadge = '<div class="status-badge status-sold">SOLD</div>';
+    } else if (isPending) {
+        statusBadge = '<div class="status-badge status-pending">PENDING</div>';
+    }
+    
     return `
-        <div class="product-card" onclick="window.location.hash='#/item/${item.id}'">
-            <img src="${item.images[0]}" alt="${item.title}" class="product-image" loading="lazy">
+        <div class="product-card ${statusClass}" onclick="window.location.hash='#/item/${item.id}'">
+            ${statusBadge}
+            <img src="${item.images[0]}" alt="${item.title}" class="product-image" loading="lazy" width="280" height="250">
             <div class="product-info">
                 <div class="product-id">${item.id}</div>
                 <h3 class="product-title">${item.title}</h3>
@@ -557,6 +593,11 @@ function getCategories() {
 
 function applyFilters() {
     filteredItems = items.filter(item => {
+        // Hide sold filter
+        if (hideSold && item.status === 'Sold') {
+            return false;
+        }
+        
         // Category filter
         const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
         
@@ -584,6 +625,19 @@ function applyFilters() {
         default:
             // Keep original order from JSON
             break;
+    }
+    
+    // Always sort sold/pending items to the end (unless sorted by price/title)
+    if (currentSort === 'default') {
+        filteredItems.sort((a, b) => {
+            const aStatus = a.status || 'Available';
+            const bStatus = b.status || 'Available';
+            if (aStatus === 'Sold' && bStatus !== 'Sold') return 1;
+            if (aStatus !== 'Sold' && bStatus === 'Sold') return -1;
+            if (aStatus === 'Pending' && bStatus === 'Available') return 1;
+            if (aStatus === 'Available' && bStatus === 'Pending') return -1;
+            return 0;
+        });
     }
 }
 

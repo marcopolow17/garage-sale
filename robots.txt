@@ -1,0 +1,5 @@
+# Digital Garage Sale
+User-agent: *
+Allow: /
+
+Sitemap: https://garagesale.investmentsbymp.com/sitemap.xml

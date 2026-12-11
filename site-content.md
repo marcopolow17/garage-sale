@@ -46,7 +46,7 @@ Everything here must go. Click any item to see all its photos, the full descript
 3. Book a pickup time that works for you. You'll get the exact pickup address once your purchase is confirmed.
 
 **Pickup & payment**
-Pickup in Campbellville, ON. Cash or e-transfer on pickup. Sold as-is.
+Pickup in Campbellville, ON. Cash preferred on pickup. Sold as-is.
 All items are used unless the listing says new. Sold as-is: please look over the photos and ask us anything before you come.
 Bulky items (the pool table, the washer and dryer, the display cabinet and the sterndrives) are buyer-loaded; bring help and a suitable vehicle.
 
@@ -59,7 +59,7 @@ This is a clear-out of a large collection of boating gear, engine parts and hous
 ## Contact section (homepage bottom, anchor #contact; also a Contact page if the template needs one)
 **Heading:** Interested? Get in touch
 **Text:** Tell us which item(s) you want (use the item IDs, like GS-001) and when you could come for pickup. We usually reply the same day.
-**Pickup line under the form:** Pickup in Campbellville, ON. Cash or e-transfer on pickup. Sold as-is.
+**Pickup line under the form:** Pickup in Campbellville, ON. Cash preferred on pickup. Sold as-is.
 
 **Form fields (Form block):**
 - Name (required)
@@ -74,7 +74,7 @@ This is a clear-out of a large collection of boating gear, engine parts and hous
 
 ## Per-product text
 Each product's description is already in squarespace-products.csv (HTML paragraphs: details, condition, age/included, "Item ID: GS-XXX"). Do not add anything else per product except photos.
-If the product page has an "additional info"/footer area, add: "Pickup in Campbellville, ON. Cash or e-transfer on pickup. Sold as-is. To buy, send us a message with this item ID."
+If the product page has an "additional info"/footer area, add: "Pickup in Campbellville, ON. Cash preferred on pickup. Sold as-is. To buy, send us a message with this item ID."
 
 ## Footer
-Digital Garage Sale · Campbellville, ON · Pickup only · Cash or e-transfer · Sold as-is
+Digital Garage Sale · Campbellville, ON · Pickup only · Cash preferred · Sold as-is

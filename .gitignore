@@ -1,0 +1,13 @@
+# Local deps and generated test artifacts (not needed on GitHub Pages)
+node_modules/
+package.json
+package-lock.json
+test-site.js
+test-upgrades.js
+screenshot-*.png
+flyer-report/
+final-report/
+final-report-upgrade/
+__pycache__/
+*.pyc
+.DS_Store

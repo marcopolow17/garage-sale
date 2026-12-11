@@ -102,7 +102,7 @@ def generate_item_page(item):
             {''.join(f'<p>{line}</p>' for line in item['description_lines'])}
         </div>
         <p><a href="{SITE_URL}">View all items</a></p>
-        <p style="margin-top: 30px; color: #6b7280;">Pickup in Campbellville, ON · Cash or e-transfer · Sold as-is</p>
+        <p style="margin-top: 30px; color: #6b7280;">Pickup in Campbellville, ON · Cash preferred · Sold as-is</p>
     </div>
 </body>
 </html>"""
@@ -130,6 +130,12 @@ def generate_sitemap(items):
         <lastmod>{now}</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>{SITE_URL}/#/categories</loc>
+        <lastmod>{now}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.85</priority>
     </url>
     <url>
         <loc>{SITE_URL}/#/about</loc>
@@ -188,8 +194,9 @@ def generate_404():
     <header>
         <div class="container">
             <h1 class="logo"><a href="/">Digital Garage Sale</a></h1>
-            <nav>
+            <nav aria-label="Main">
                 <a href="/">Home</a>
+                <a href="/#/categories">Categories</a>
                 <a href="/#/shop">Shop</a>
                 <a href="/#/about">About</a>
                 <a href="/#/contact">Contact</a>
@@ -215,7 +222,7 @@ def generate_404():
     
     <footer>
         <div class="container">
-            <p>Digital Garage Sale · Campbellville, ON · Pickup only · Cash or e-transfer · Sold as-is</p>
+            <p>Digital Garage Sale · Campbellville, ON · Pickup only · Cash preferred · Sold as-is</p>
             <p class="small-text">All prices in CAD</p>
         </div>
     </footer>

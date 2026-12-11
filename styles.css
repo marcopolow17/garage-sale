@@ -53,12 +53,14 @@ header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 15px;
-    padding-bottom: 15px;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 700;
 }
 
@@ -69,18 +71,26 @@ header .container {
 
 nav {
     display: flex;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 nav a {
     color: var(--text-dark);
     text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
+    font-weight: 600;
+    transition: color 0.2s, background 0.2s;
+    padding: 10px 12px;
+    border-radius: 8px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
-nav a:hover {
+nav a:hover,
+nav a:focus-visible {
     color: var(--primary-color);
+    background: rgba(37, 99, 235, 0.08);
 }
 
 /* Hero Section */
@@ -266,7 +276,85 @@ nav a:hover {
     margin-bottom: 40px;
 }
 
+/* Featured: keep a stable 3-column layout so washer/dryer/pool table stay on the bottom row */
+.featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.featured-section {
+    padding-bottom: 20px;
+}
+
+.all-items-section {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Categories tab */
+.categories-page .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.category-tab {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-white);
+    color: var(--text-dark);
+    border-radius: 999px;
+    padding: 12px 16px;
+    min-height: 44px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.category-tab:hover,
+.category-tab:focus-visible {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.category-tab.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.category-count,
+.category-count-inline {
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.category-tab.active .category-count {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.category-heading {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.category-count-inline {
+    color: var(--text-light);
+}
+
 .product-card {
+    position: relative;
     background: white;
     border-radius: 12px;
     overflow: hidden;
@@ -662,13 +750,22 @@ footer p {
     .hero p {
         font-size: 1.1rem;
     }
-    
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     nav {
-        gap: 15px;
+        width: 100%;
+        gap: 6px;
     }
     
     nav a {
         font-size: 0.9rem;
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 10px 8px;
     }
     
     .item-layout {
@@ -681,8 +778,36 @@ footer p {
     }
     
     .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    
+    .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .product-title {
+        font-size: 0.95rem;
+    }
+
+    .product-price {
+        font-size: 1.2rem;
+    }
+
+    .categories-page .category-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .category-tab {
+        width: 100%;
+        justify-content: space-between;
+        border-radius: 10px;
     }
     
     .bundle-tiers {
@@ -798,7 +923,8 @@ footer p {
         font-size: 1.25rem;
     }
     
-    .product-grid {
+    .product-grid,
+    .featured-grid {
         grid-template-columns: 1fr;
     }
     

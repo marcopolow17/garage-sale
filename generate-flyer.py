@@ -347,7 +347,7 @@ def generate_flyer_html():
                 <p>Browse all items online at the website below.</p>
                 <p>Send us a message with the item IDs you want.</p>
                 <p class="highlight">Pickup in Campbellville, ON</p>
-                <p>Cash or e-transfer • Sold as-is • No shipping</p>
+                <p>Cash preferred • Sold as-is • No shipping</p>
             </div>
             
             <div class="qr-section">

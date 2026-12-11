@@ -51,8 +51,9 @@ function handleRoute() {
     const hash = window.location.hash || '#/';
     const app = document.getElementById('app');
     
-    // Parse route
-    const [route, ...params] = hash.slice(2).split('/');
+    // Parse route (strip query string from hash, e.g. #/categories?cat=Appliances)
+    const hashPath = hash.slice(2).split('?')[0];
+    const [route, ...params] = hashPath.split('/');
     
     // Scroll to top
     window.scrollTo(0, 0);
@@ -64,6 +65,9 @@ function handleRoute() {
             break;
         case 'shop':
             renderShop();
+            break;
+        case 'categories':
+            renderCategories();
             break;
         case 'item':
             if (params[0]) {
@@ -88,6 +92,10 @@ function handleRoute() {
 
 // Render functions
 function renderHome() {
+    const featuredItems = getFeaturedItems();
+    const featuredIds = new Set(featuredItems.map(item => item.id));
+    const remainingItems = items.filter(item => !featuredIds.has(item.id));
+
     const app = document.getElementById('app');
     app.innerHTML = `
         <!-- Hero Section -->
@@ -96,7 +104,7 @@ function renderHome() {
                 <h2>Digital Garage Sale – Everything Must Go</h2>
                 <p>Used marine parts, appliances, furniture and more. Priced to sell, pickup in Campbellville, ON.</p>
                 <div class="hero-buttons">
-                    <a href="#/shop" class="btn btn-primary">Browse Everything</a>
+                    <a href="#all-items" class="btn btn-primary">Browse Everything</a>
                     <a href="#/contact" class="btn btn-secondary">Contact Us</a>
                 </div>
             </div>
@@ -124,18 +132,28 @@ function renderHome() {
             </div>
         </section>
         
-        <!-- Featured Items Preview -->
-        <section class="shop-section">
+        <!-- Featured Items -->
+        <section class="shop-section featured-section">
             <div class="container">
                 <div class="shop-intro">
                     <h2>Featured Items</h2>
-                    <p>Browse our selection of marine parts, appliances, furniture and more. Click any item to see full details.</p>
+                    <p>Highlights to start with — washer, dryer and pool table sit on the bottom row. Keep scrolling for all ${items.length} items.</p>
                 </div>
-                <div class="product-grid">
-                    ${items.slice(0, 6).map(item => renderProductCard(item)).join('')}
+                <div class="product-grid featured-grid">
+                    ${featuredItems.map(item => renderProductCard(item)).join('')}
                 </div>
-                <div style="text-align: center; margin-top: 30px;">
-                    <a href="#/shop" class="btn btn-primary">View All ${items.length} Items</a>
+            </div>
+        </section>
+
+        <!-- Full catalog — scroll to see every item -->
+        <section class="shop-section all-items-section" id="all-items">
+            <div class="container">
+                <div class="shop-intro">
+                    <h2>All ${items.length} Items</h2>
+                    <p>Everything here must go. Scroll the full catalog below — no extra click needed. Prefer browsing by type? Open <a href="#/categories">Categories</a>.</p>
+                </div>
+                <div class="product-grid" id="home-product-grid">
+                    ${remainingItems.map(item => renderProductCard(item)).join('')}
                 </div>
             </div>
         </section>
@@ -154,7 +172,7 @@ function renderHome() {
                 
                 <h3>Pickup & Payment</h3>
                 <div class="content-box">
-                    <p><strong>Pickup in Campbellville, ON.</strong> Cash or e-transfer on pickup. Sold as-is.</p>
+                    <p><strong>Pickup in Campbellville, ON.</strong> Cash preferred on pickup. Sold as-is.</p>
                     <p>All items are used unless the listing says new. Sold as-is: please look over the photos and ask us anything before you come.</p>
                     <p>Bulky items (the pool table, the washer and dryer, the display cabinet and the sterndrives) are buyer-loaded; bring help and a suitable vehicle.</p>
                 </div>
@@ -169,6 +187,14 @@ function renderHome() {
         <!-- Contact Section -->
         ${renderContactSection()}
     `;
+
+    // Smooth-scroll for in-page "Browse Everything" anchor without leaving home
+    document.querySelectorAll('a[href="#all-items"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('all-items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
     
     setupLazyLoading();
 }
@@ -265,6 +291,74 @@ function renderShop() {
     setupLazyLoading();
 }
 
+function renderCategories() {
+    const categoryOrder = [
+        'Boating & Marine',
+        'Marine Engine Parts',
+        'Appliances',
+        'Furniture & Storage',
+        'Sports & Recreation'
+    ];
+    const categories = getCategories();
+    const ordered = categoryOrder.filter(cat => categories[cat]);
+    // Include any unexpected categories at the end
+    Object.keys(categories).forEach(cat => {
+        if (!ordered.includes(cat)) ordered.push(cat);
+    });
+
+    const selectedFromHash = new URLSearchParams(window.location.hash.split('?')[1] || '').get('cat');
+    let activeCategory = selectedFromHash && categories[selectedFromHash] ? selectedFromHash : ordered[0];
+
+    const app = document.getElementById('app');
+
+    const renderCategoryView = () => {
+        const categoryItems = items.filter(item => item.category === activeCategory);
+        app.innerHTML = `
+            <section class="shop-section categories-page">
+                <div class="container">
+                    <div class="shop-intro">
+                        <h2>Browse by Category</h2>
+                        <p>Pick a category to see those items. Prefer search and sorting? Open the <a href="#/shop">Shop</a> tab. Pickup in Campbellville, ON.</p>
+                    </div>
+
+                    <div class="category-tabs" role="tablist" aria-label="Item categories">
+                        ${ordered.map(cat => `
+                            <button type="button"
+                                class="category-tab ${cat === activeCategory ? 'active' : ''}"
+                                role="tab"
+                                aria-selected="${cat === activeCategory}"
+                                data-category="${cat}">
+                                ${cat}
+                                <span class="category-count">${categories[cat]}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="category-panel" role="tabpanel">
+                        <h3 class="category-heading">${activeCategory} <span class="category-count-inline">${categoryItems.length} items</span></h3>
+                        <div class="product-grid" id="category-product-grid">
+                            ${categoryItems.map(item => renderProductCard(item)).join('')}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+
+        document.querySelectorAll('.category-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.dataset.category;
+                window.location.hash = `#/categories?cat=${encodeURIComponent(activeCategory)}`;
+                renderCategoryView();
+                window.scrollTo(0, 0);
+            });
+        });
+
+        setupLazyLoading();
+    };
+
+    renderCategoryView();
+}
+
 function renderItemDetail(itemId) {
     const item = items.find(i => i.id === itemId.toUpperCase());
     
@@ -340,7 +434,7 @@ function renderItemDetail(itemId) {
                         </div>
                         
                         <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border-color); color: var(--text-light);">
-                            <p>Pickup in Campbellville, ON. Cash or e-transfer on pickup. Sold as-is.</p>
+                            <p>Pickup in Campbellville, ON. Cash preferred on pickup. Sold as-is.</p>
                         </div>
                     </div>
                 </div>
@@ -394,7 +488,7 @@ function renderAbout() {
                 
                 <div class="content-box">
                     <h3>Pickup & Payment</h3>
-                    <p><strong>Pickup in Campbellville, ON.</strong> Cash or e-transfer on pickup. Sold as-is.</p>
+                    <p><strong>Pickup in Campbellville, ON.</strong> Cash preferred on pickup. Sold as-is.</p>
                     <p>All items are used unless the listing says new. Sold as-is: please look over the photos and ask us anything before you come.</p>
                     <p>Bulky items (the pool table, the washer and dryer, the display cabinet and the sterndrives) are buyer-loaded; bring help and a suitable vehicle.</p>
                 </div>
@@ -470,7 +564,7 @@ function renderContact(prefilledItemId = null) {
                     <button type="submit" class="btn submit-btn">Send Message</button>
                 </form>
                 
-                <p class="pickup-info">Pickup in Campbellville, ON · Cash or e-transfer on pickup · Sold as-is</p>
+                <p class="pickup-info">Pickup in Campbellville, ON · Cash preferred · Sold as-is</p>
             </div>
         </section>
     `;
@@ -548,7 +642,7 @@ function renderContactSection() {
                     <button type="submit" class="btn submit-btn">Send Message</button>
                 </form>
                 
-                <p class="pickup-info">Pickup in Campbellville, ON · Cash or e-transfer on pickup · Sold as-is</p>
+                <p class="pickup-info">Pickup in Campbellville, ON · Cash preferred · Sold as-is</p>
             </div>
         </section>
     `;
@@ -581,6 +675,14 @@ function renderProductCard(item) {
             </div>
         </div>
     `;
+}
+
+function getFeaturedItems() {
+    // Top row: eye-catching marine items. Bottom row: washer, dryer, pool table (GS-064/065/067).
+    const featuredIds = ['GS-002', 'GS-052', 'GS-050', 'GS-064', 'GS-065', 'GS-067'];
+    return featuredIds
+        .map(id => items.find(item => item.id === id))
+        .filter(Boolean);
 }
 
 function getCategories() {

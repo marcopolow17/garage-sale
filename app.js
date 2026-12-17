@@ -101,7 +101,7 @@ function renderHome() {
         <!-- Hero Section -->
         <section class="hero">
             <div class="container">
-                <h2>Digital Garage Sale – Everything Must Go</h2>
+                <h2>Renato's Garage Sale</h2>
                 <p>Used marine parts, appliances, furniture and more. Priced to sell, pickup in Campbellville, ON.</p>
                 <div class="hero-buttons">
                     <a href="#all-items" class="btn btn-primary">Browse Everything</a>

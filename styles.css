@@ -31,6 +31,18 @@ body {
     padding: 0 20px;
 }
 
+/* Price disclaimer */
+.price-disclaimer {
+    background: #f3f4f6;
+    color: var(--text-light);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.45;
+    border-bottom: 1px solid var(--border-color);
+}
+
 /* Announcement Bar */
 .announcement-bar {
     background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
@@ -825,6 +837,11 @@ footer p {
     .announcement-bar {
         font-size: 0.85rem;
         padding: 10px;
+    }
+
+    .price-disclaimer {
+        font-size: 0.75rem;
+        padding: 7px 12px;
     }
 }
 
